@@ -11,6 +11,7 @@
 body{margin:0;background:#FFFFFF}
 a{color:#1F3A5F}a:hover{color:#142840}
 html{scroll-behavior:smooth}
+@media (max-width:640px){.rt-grid>figure{grid-column:1 / -1 !important}.rt-grid img{height:auto !important}}
 </style>
 </head>
 <body>
@@ -104,10 +105,49 @@ html{scroll-behavior:smooth}
 </div>
 </article>
 
-<!-- 02 Wind turbine -->
+<!-- 02 Bioinspired rotors -->
+<article aria-labelledby="p5" style="padding: 56px 0 72px; border-bottom: 1px solid #E3E5E8">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-family: Inter, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">
+<span style="color: #1F3A5F; font-weight: 500">02</span><span>ME 103 · Experiments &amp; Measurements</span><span>Fall 2026 · Team of 4</span>
+</div>
+<h3 id="p5" style="margin: 12px 0 0; font-family: Inter, system-ui, sans-serif; font-size: clamp(24px, 3vw, 30px); line-height: 1.2; letter-spacing: -0.01em">Bioinspired rotors for miniature UAVs</h3>
+<p style="margin: 14px 0 0; max-width: 760px; font-size: 18px; color: #3E424B">Five 3D-printed drone propellers shaped after cicada and lacewing wings and owl feather serrations, tested on a stand I built to measure thrust, noise and power at the same time. At equal thrust, the cicada-wing rotor was 8.9 dBA quieter and used 34% less power than the baseline.</p>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 40px">
+<div class="rt-grid" style="flex: 999 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 12px; align-content: start">
+<figure style="margin: 0; grid-column: 1 / -1;"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden"><img src="images/rt-props.jpg" alt="Five black 3D-printed two-blade propellers: baseline, lacewing, cicada, small serrations and large serrations" style="display: block; width: 100%; height: 440px; object-fit: cover"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">The five printed rotors: baseline, lacewing, cicada, small and large serrations.</figcaption></figure>
+<figure style="margin: 0; grid-column: span 3;"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden"><img src="images/rt-stand-side.jpg" alt="Side view of the test stand: bar load cell clamped to a desk with the motor and propeller on a standoff at its free end" style="display: block; width: 100%; height: 210px; object-fit: cover"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">Load-cell test stand, side view.</figcaption></figure>
+<figure style="margin: 0; grid-column: span 3;"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden"><img src="images/rt-stand-top.jpg" alt="Top view of the test stand wiring: breadboard with ESP32, HX711 and INA260, ESC and motor on the load cell" style="display: block; width: 100%; height: 210px; object-fit: cover"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">The ESP32 and sensor wiring I built.</figcaption></figure>
+<figure style="margin: 0; grid-column: span 4;"><div style="background: #FFFFFF; border-radius: 6px; overflow: hidden"><img src="images/rt-thrust-noise.jpg" alt="Plots of thrust versus rotational speed and A-weighted sound level versus thrust for the five rotors" style="display: block; width: 100%; height: 230px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">Thrust vs. speed (left) and noise vs. thrust (right).</figcaption></figure>
+<figure style="margin: 0; grid-column: span 2;"><div style="background: #FFFFFF; border-radius: 6px; overflow: hidden"><img src="images/rt-broadband.jpg" alt="Plot of broadband noise level versus rotational speed; cicada points fall below the baseline fit line" style="display: block; width: 100%; height: 230px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">Broadband noise vs. speed: the cicada sits below the baseline line.</figcaption></figure>
+</div>
+<div style="flex: 1 1 340px; min-width: 0">
+<h4 style="margin: 0 0 10px; font-family: Inter, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">What I did</h4>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px">
+<li>Designed the experiment to compare noise, thrust and power across 5 candidate rotors at equal thrust (50 g), the condition a hovering drone actually runs at.</li>
+<li>Wired the motor, load cell, INA260 power sensor and INMP441 MEMS microphone to an ESP32, and wrote the Arduino test software to log time-series sensor data.</li>
+<li>Calibrated the load cell (2,319 counts/g, residuals ≤ 0.6 g) and corrected zero drift in every run.</li>
+<li>Wrote Python analysis to find rotational speed from the blade-passing tone in the audio spectrum, fit thrust curves (T = k·RPM²) and interpolate every design to equal thrust.</li>
+<li>Diagnosed a failed first prototype (serrations cut into the blade lost 41% of thrust) and led the redesign.</li>
+</ul>
+<dl style="margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #E3E5E8; border: 1px solid #E3E5E8">
+<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: Inter, system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Noise at 50 g thrust</dt><dd style="margin: 2px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 600">−8.9 dBA</dd></div>
+<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: Inter, system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Power at 50 g thrust</dt><dd style="margin: 2px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 600">−34%</dd></div>
+<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: Inter, system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Thrust per RPM²</dt><dd style="margin: 2px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 600">+47%</dd></div>
+<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: Inter, system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Repeatability</dt><dd style="margin: 2px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 600">±0.2 dBA</dd></div>
+</dl>
+<div style="margin: 24px 0 0; padding: 16px 18px; background: #EEF2F7; border-radius: 4px">
+<h4 style="margin: 0 0 6px; font-family: Inter, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #142840">My role</h4>
+<p style="margin: 0; font-size: 15px; color: #3E424B">I led the project: concept, experiment design, electronics and test software, data analysis and most of the final paper. Teammates designed and printed the propellers and the motor mounting plate.</p>
+</div>
+<p style="margin: 20px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 12px; color: #5B5F68">ESP32 · Arduino · Python (NumPy, SciPy) · HX711 load cell · INA260 · INMP441 MEMS mic · Bambu Lab A1 · PLA</p>
+</div>
+</div>
+</article>
+
+<!-- 03 Wind turbine -->
 <article aria-labelledby="p2" style="padding: 56px 0 72px; border-bottom: 1px solid #E3E5E8">
 <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-family: Inter, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">
-<span style="color: #1F3A5F; font-weight: 500">02</span><span>ENGIN 26 · 3D Modeling for Design</span><span>Fall 2025 · Team of 6</span>
+<span style="color: #1F3A5F; font-weight: 500">03</span><span>ENGIN 26 · 3D Modeling for Design</span><span>Fall 2025 · Team of 6</span>
 </div>
 <h3 id="p2" style="margin: 12px 0 0; font-family: Inter, system-ui, sans-serif; font-size: clamp(24px, 3vw, 30px); line-height: 1.2; letter-spacing: -0.01em">Small-scale wind turbine</h3>
 <p style="margin: 14px 0 0; max-width: 760px; font-size: 18px; color: #3E424B">A 3D-printed, 16-inch turbine built to make as much power as possible while staying stiff and light — with a spiral tower and a hand-shaped motor mount that grips the generator.</p>
@@ -138,10 +178,10 @@ html{scroll-behavior:smooth}
 </div>
 </article>
 
-<!-- 03 Strapper -->
+<!-- 04 Strapper -->
 <article aria-labelledby="p3" style="padding: 56px 0 72px; border-bottom: 1px solid #E3E5E8">
 <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-family: Inter, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">
-<span style="color: #1F3A5F; font-weight: 500">03</span><span>ENGIN 29 · Manufacturing &amp; Design Communication</span><span>Spring 2026</span><span>Team project</span>
+<span style="color: #1F3A5F; font-weight: 500">04</span><span>ENGIN 29 · Manufacturing &amp; Design Communication</span><span>Spring 2026</span><span>Team project</span>
 </div>
 <h3 id="p3" style="margin: 12px 0 0; font-family: Inter, system-ui, sans-serif; font-size: clamp(24px, 3vw, 30px); line-height: 1.2; letter-spacing: -0.01em">The Strapper</h3>
 <p style="margin: 14px 0 0; max-width: 760px; font-size: 18px; color: #3E424B">A clamp-on organizer that turns the water bottle you already own into a gym carry system — magnetic phone mount, carabiner and swappable attachments, so nothing ends up on the gym floor.</p>
@@ -170,10 +210,10 @@ html{scroll-behavior:smooth}
 </div>
 </article>
 
-<!-- 04 StudyShield -->
+<!-- 05 StudyShield -->
 <article aria-labelledby="p4" style="padding: 56px 0 72px">
 <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-family: Inter, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">
-<span style="color: #1F3A5F; font-weight: 500">04</span><span>ME 100 · Electronics for the Internet of Things</span><span>Spring 2026 · Team of 3</span>
+<span style="color: #1F3A5F; font-weight: 500">05</span><span>ME 100 · Electronics for the Internet of Things</span><span>Spring 2026 · Team of 3</span>
 </div>
 <h3 id="p4" style="margin: 12px 0 0; font-family: Inter, system-ui, sans-serif; font-size: clamp(24px, 3vw, 30px); line-height: 1.2; letter-spacing: -0.01em">StudyShield</h3>
 <p style="margin: 14px 0 0; max-width: 760px; font-size: 18px; color: #3E424B">An ESP32 phone dock that notices when you pick up your phone mid-study session — and calls you out with an alarm and a push notification.</p>
