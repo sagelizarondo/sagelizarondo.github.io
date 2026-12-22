@@ -138,22 +138,23 @@ article{scroll-margin-top:72px}
 <h4 style="margin: 0 0 10px; font-family: Inter, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">What I did</h4>
 <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px">
 <li>Designed the experiment to compare noise, thrust and power across 5 candidate rotors at equal thrust (50 g), the condition a hovering drone actually runs at.</li>
-<li>Wired the motor, load cell, INA260 power sensor and INMP441 MEMS microphone to an ESP32, and wrote the Arduino test software to log time-series sensor data.</li>
+<li>Built the integrated test rig: 3D printed all five rotors and a SolidWorks-designed motor mount, wired the motor, load cell, INA260 power sensor and INMP441 MEMS microphone to an ESP32, and wrote Arduino software to log time-series data.</li>
 <li>Calibrated the load cell (2,319 counts/g, residuals ≤ 0.6 g) and corrected zero drift in every run.</li>
-<li>Wrote Python analysis to find rotational speed from the blade-passing tone in the audio spectrum, fit thrust curves (T = k·RPM²) and interpolate every design to equal thrust.</li>
+<li>Wrote Python analysis to extract rotational speed from the audio spectrum, fit thrust curves (T = k·RPM²) and compare every design at equal thrust; quantified repeatability within 3.4% in thrust and 0.2 dBA.</li>
 <li>Diagnosed a failed first prototype (serrations cut into the blade lost 41% of thrust) and led the redesign.</li>
 </ul>
 <dl style="margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #E3E5E8; border: 1px solid #E3E5E8">
 <div style="background: #FFFFFF; padding: 14px"><dt style="font-family: Inter, system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Noise at 50 g thrust</dt><dd style="margin: 2px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 600">−8.9 dBA</dd></div>
 <div style="background: #FFFFFF; padding: 14px"><dt style="font-family: Inter, system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Power at 50 g thrust</dt><dd style="margin: 2px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 600">−34%</dd></div>
 <div style="background: #FFFFFF; padding: 14px"><dt style="font-family: Inter, system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Thrust per RPM²</dt><dd style="margin: 2px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 600">+47%</dd></div>
-<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: Inter, system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Repeatability</dt><dd style="margin: 2px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 600">±0.2 dBA</dd></div>
+<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: Inter, system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Repeatability</dt><dd style="margin: 2px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 600">3.4% · 0.2 dBA</dd></div>
 </dl>
 <div style="margin: 24px 0 0; padding: 16px 18px; background: #EEF2F7; border-radius: 4px">
 <h4 style="margin: 0 0 6px; font-family: Inter, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #142840">My role</h4>
-<p style="margin: 0; font-size: 15px; color: #3E424B">I led the project: concept, experiment design, electronics and test software, data analysis and most of the final paper. Teammates designed and printed the propellers and the motor mounting plate.</p>
+<p style="margin: 0; font-size: 15px; color: #3E424B">I led the project: concept, experiment design, rotor and motor-mount design and printing, electronics and test software, data analysis and most of the final paper.</p>
 </div>
-<p style="margin: 20px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 12px; color: #5B5F68">ESP32 · Arduino · Python (NumPy, SciPy) · HX711 load cell · INA260 · INMP441 MEMS mic · Bambu Lab A1 · PLA</p>
+<p style="margin: 20px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 12px; color: #5B5F68">SolidWorks · ESP32 · Arduino · Python (NumPy, SciPy) · HX711 load cell · INA260 · INMP441 MEMS mic · Bambu Lab A1 · PLA</p>
+<a href="https://drive.google.com/file/d/1i-q20USWY3hs5eZNOsnPFpIy-7CtN263/view" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; padding: 0 18px; border: 1.5px solid #1F3A5F; border-radius: 4px; color: #1F3A5F; text-decoration: none; font-weight: 600; font-size: 14px">Read the full paper (PDF)</a>
 </div>
 </div>
 </article>
@@ -176,20 +177,20 @@ article{scroll-margin-top:72px}
 <div style="flex: 1 1 340px; min-width: 0">
 <h4 style="margin: 0 0 10px; font-family: Inter, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">What I did</h4>
 <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px">
-<li>Modeled the rotor housing — a hand-shaped mount whose revolved "fingers" and bored palm hold the motor snugly without fasteners.</li>
-<li>Helped set up SolidWorks FEA (displacement, stress, factor of safety) under a 5 lb load on the mount.</li>
-<li>Ran stiffness tests: 100 g increments to 1 kg, deflection read with a dial indicator, stiffness from the linear fit.</li>
-<li>Team also designed an EYO9-8 low-Reynolds blade with tapered chord and 18°→4° twist, printed in ABS.</li>
+<li>Designed and tested a 3-blade turbine and 16 in tower in SolidWorks under 17 in³ material and 9 × 9 in print-bed constraints; printed in ABS.</li>
+<li>Developed low-Reynolds-number blades using an EYO9-8 airfoil, tapered chord (1.2 → 0.6 in) and non-uniform twist (18° → 4°), reaching 1.5 W peak at 4.75 V and 6,705 RPM in 25 mph wind.</li>
+<li>Validated the tower with SolidWorks FEA (displacement, stress, factor of safety) and dial-indicator load testing to 1 kg, measuring 1.46 N/mm stiffness at 321 g tower mass.</li>
+<li>Modeled the hand-shaped motor mount, whose revolved "fingers" and bored palm hold the generator without fasteners.</li>
 </ul>
 <dl style="margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #E3E5E8; border: 1px solid #E3E5E8">
 <div style="background: #FFFFFF; padding: 14px"><dt style="font-family: Inter, system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Peak power</dt><dd style="margin: 2px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 600">1.5 W</dd></div>
 <div style="background: #FFFFFF; padding: 14px"><dt style="font-family: Inter, system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Max speed</dt><dd style="margin: 2px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 600">6,705 rpm</dd></div>
 <div style="background: #FFFFFF; padding: 14px"><dt style="font-family: Inter, system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Tower mass</dt><dd style="margin: 2px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 600">321 g</dd></div>
-<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: Inter, system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Efficiency</dt><dd style="margin: 2px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 600">~10%</dd></div>
+<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: Inter, system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Tower stiffness</dt><dd style="margin: 2px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 600">1.46 N/mm</dd></div>
 </dl>
 <div style="margin: 24px 0 0; padding: 16px 18px; background: #EEF2F7; border-radius: 4px">
 <h4 style="margin: 0 0 6px; font-family: Inter, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #142840">My role</h4>
-<p style="margin: 0; font-size: 15px; color: #3E424B">One of six on the team. I owned the motor mount (rotor housing) design and supported the FEA and stiffness testing.</p>
+<p style="margin: 0; font-size: 15px; color: #3E424B">Team of six. I contributed across blade and tower design, FEA and load testing, and modeled the motor mount.</p>
 </div>
 <p style="margin: 20px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 12px; color: #5B5F68">SolidWorks · SolidWorks Simulation · Prusa MK3S+ · ABS · Load box &amp; tachometer</p>
 </div>
@@ -270,8 +271,8 @@ article{scroll-margin-top:72px}
 <h2 id="skills-title" style="margin: 0 0 32px; font-family: Inter, system-ui, sans-serif; font-size: 28px; letter-spacing: -0.01em">Skills</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
 <div><h3 style="margin: 0 0 12px; font-family: Inter, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #1F3A5F">Design &amp; CAD</h3><p style="margin: 0; color: #3E424B">SolidWorks (parts, surfaces, assemblies, drawings) · GD&amp;T (ASME Y14.5) · ASME B4.1 fits &amp; tolerancing · Design for 3D printing</p></div>
-<div><h3 style="margin: 0 0 12px; font-family: Inter, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #1F3A5F">Simulation</h3><p style="margin: 0; color: #3E424B">Ansys Mechanical &amp; Discovery · Composite layup &amp; failure (Max Stress, Puck) · SolidWorks Simulation FEA</p></div>
-<div><h3 style="margin: 0 0 12px; font-family: Inter, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #1F3A5F">Build &amp; test</h3><p style="margin: 0; color: #3E424B">FDM printing (PLA, ABS) · Stiffness &amp; power testing · Dial indicators, tachometers, load boxes, anemometers</p></div>
+<div><h3 style="margin: 0 0 12px; font-family: Inter, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #1F3A5F">Simulation</h3><p style="margin: 0; color: #3E424B">Ansys Structural · Ansys Composites (ACP) · Max Stress &amp; Puck failure criteria · SolidWorks Simulation (FEA)</p></div>
+<div><h3 style="margin: 0 0 12px; font-family: Inter, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #1F3A5F">Build &amp; test</h3><p style="margin: 0; color: #3E424B">3D printing (FDM: PLA, ABS) · Load-cell, power &amp; acoustic testing · Dial indicators, tachometers, load boxes</p></div>
 <div><h3 style="margin: 0 0 12px; font-family: Inter, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #1F3A5F">Electronics</h3><p style="margin: 0; color: #3E424B">ESP32 · Sensor integration &amp; data acquisition · Circuit diagrams, wiring &amp; soldering · Python · MATLAB</p></div>
 </div>
 </section>
