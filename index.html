@@ -12,6 +12,13 @@ body{margin:0;background:#FFFFFF}
 a{color:#1F3A5F}a:hover{color:#142840}
 html{scroll-behavior:smooth}
 article{scroll-margin-top:72px}
+.cs-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:8px;scrollbar-width:thin}
+.cs-track:focus-visible{outline:2px solid #1F3A5F;outline-offset:4px}
+.cs-slide{margin:0;flex:0 0 calc(50% - 6px);scroll-snap-align:start}
+@media (max-width:900px){.cs-slide{flex-basis:88%}}
+@media (max-width:640px){.cs-slide{flex-basis:92%}.cs-slide img{height:240px !important}}
+#cs-prev:hover,#cs-next:hover{background:#EEF2F7 !important}
+#cs-prev:disabled,#cs-next:disabled{opacity:.4;cursor:default}
 .jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid #D5D9DF;border-radius:999px;color:#1F3A5F;text-decoration:none;font-size:14px;white-space:nowrap}
 .jump a:hover{background:#EEF2F7;color:#142840}
 @media (max-width:640px){.rt-grid>figure{grid-column:1 / -1 !important}.rt-grid img{height:auto !important}}
@@ -66,14 +73,26 @@ article{scroll-margin-top:72px}
 <h3 id="p1" style="margin: 12px 0 0; font-family: Inter, system-ui, sans-serif; font-size: clamp(24px, 3vw, 30px); line-height: 1.2; letter-spacing: -0.01em">Composite lower occupant cell</h3>
 <p style="margin: 14px 0 0; max-width: 760px; font-size: 18px; color: #3E424B">Designed and simulated a carbon-fiber / aluminum-honeycomb sandwich structure for the driver's lower occupant cell, then checked it against five 10 kN impact cases in Ansys.</p>
 <div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 40px">
-<div style="flex: 999 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px">
-<figure style="margin: 0; grid-column: 1 / -1;"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden"><img src="images/cs-model.jpg" alt="SolidWorks surface model of the lower occupant cell with front and rear bulkhead plates" style="display: block; width: 100%; height: 320px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">My lower occupant cell model in SolidWorks.</figcaption></figure>
-<figure style="margin: 0;"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden"><img src="images/cs-front-def.jpg" alt="Ansys total deformation plot for the front impact case, maximum 7.6 mm at the front panel corner" style="display: block; width: 100%; height: 200px; object-fit: cover"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">Front impact: 7.6 mm max, at the unsupported front flange.</figcaption></figure>
-<figure style="margin: 0;"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden"><img src="images/cs-front-irf.jpg" alt="Ansys inverse reserve factor plot for the front impact, maximum 0.24 near the load patch" style="display: block; width: 100%; height: 200px; object-fit: cover"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">Front impact IRF: 0.24 max, FoS ≈ 4.2.</figcaption></figure>
-<figure style="margin: 0;"><div style="background: #FFFFFF; border-radius: 6px; overflow: hidden"><img src="images/cs-stackup.jpg" alt="Ansys Composite PrepPost stackup properties showing the five-layer prepreg and honeycomb layup" style="display: block; width: 100%; height: 300px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">Layup defined in Ansys Composite PrepPost: [0 / 45 / core / 45 / 0].</figcaption></figure>
-<figure style="margin: 0;"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden"><img src="images/cs-side-front-irf.jpg" alt="Ansys inverse reserve factor plot for the side-front impact, maximum 0.50" style="display: block; width: 100%; height: 300px; object-fit: cover"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">Side-front IRF: 0.50 max, the governing case at FoS 2.0.</figcaption></figure>
+<div style="flex: 1 1 100%; min-width: 0">
+<div class="cs-track" id="cs-track" tabindex="0" role="region" aria-label="CalSol simulation images, scroll horizontally">
+<figure class="cs-slide"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden; border: 1px solid #E3E5E8"><img src="images/cs-model.jpg" alt="SolidWorks surface model of the lower occupant cell with front and rear bulkhead plates" loading="lazy" style="display: block; width: 100%; height: 300px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">My lower occupant cell model in SolidWorks.</figcaption></figure>
+<figure class="cs-slide"><div style="background: #FFFFFF; border-radius: 6px; overflow: hidden; border: 1px solid #E3E5E8"><img src="images/cs-stackup.jpg" alt="Ansys Composite PrepPost stackup properties showing the five-layer prepreg and honeycomb layup" loading="lazy" style="display: block; width: 100%; height: 300px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">Layup defined in Ansys Composite PrepPost: [0 / 45 / core / 45 / 0].</figcaption></figure>
+<figure class="cs-slide"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden; border: 1px solid #E3E5E8"><img src="images/cs-front-def.jpg" alt="Ansys total deformation plot for the front impact case, maximum 7.6 mm at the front panel corner" loading="lazy" style="display: block; width: 100%; height: 300px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">Front impact: 7.6 mm max, at the unsupported front flange.</figcaption></figure>
+<figure class="cs-slide"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden; border: 1px solid #E3E5E8"><img src="images/cs-front-irf.jpg" alt="Ansys inverse reserve factor plot for the front impact, maximum 0.24 near the load patch" loading="lazy" style="display: block; width: 100%; height: 300px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">Front impact IRF: 0.24 max, FoS ≈ 4.2.</figcaption></figure>
+<figure class="cs-slide"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden; border: 1px solid #E3E5E8"><img src="images/cs-side-front-irf.jpg" alt="Ansys inverse reserve factor plot for the side-front impact, maximum 0.50" loading="lazy" style="display: block; width: 100%; height: 300px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">Side-front IRF: 0.50 max, the governing case at FoS 2.0.</figcaption></figure>
+<figure class="cs-slide"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden; border: 1px solid #E3E5E8"><img src="images/cs-rear.jpg" alt="Ansys total deformation, rear impact" loading="lazy" style="display: block; width: 100%; height: 300px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">Rear impact: 5.1 mm max deformation.</figcaption></figure>
+<figure class="cs-slide"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden; border: 1px solid #E3E5E8"><img src="images/cs-side-front.jpg" alt="Ansys total deformation, side-front impact" loading="lazy" style="display: block; width: 100%; height: 300px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">Side-front impact: 5.9 mm max deformation.</figcaption></figure>
+<figure class="cs-slide"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden; border: 1px solid #E3E5E8"><img src="images/cs-side-mid.jpg" alt="Ansys total deformation, side-mid impact" loading="lazy" style="display: block; width: 100%; height: 300px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">Side-mid impact: 9.4 mm (worst case) max deformation.</figcaption></figure>
+<figure class="cs-slide"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden; border: 1px solid #E3E5E8"><img src="images/cs-deform.jpg" alt="Ansys total deformation, side-rear impact" loading="lazy" style="display: block; width: 100%; height: 300px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">Side-rear impact: 9.1 mm max deformation.</figcaption></figure>
 </div>
-<div style="flex: 1 1 340px; min-width: 0">
+<div style="margin-top: 12px; display: flex; align-items: center; gap: 12px">
+<button type="button" id="cs-prev" aria-label="Previous image" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #D5D9DF; border-radius: 999px; background: #FFFFFF; color: #1F3A5F; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+<button type="button" id="cs-next" aria-label="Next image" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #D5D9DF; border-radius: 999px; background: #FFFFFF; color: #1F3A5F; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<span id="cs-count" style="font-size: 13px; color: #5B5F68">1 / 9</span>
+</div>
+</div>
+<div style="flex: 1 1 100%; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px 48px">
+<div style="flex: 999 1 460px; min-width: 0">
 <h4 style="margin: 0 0 10px; font-family: Inter, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">What I did</h4>
 <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px">
 <li>Modeled the cell in SolidWorks and repaired un-knit surfaces in Ansys Discovery with manual bonded connections.</li>
@@ -82,7 +101,9 @@ article{scroll-margin-top:72px}
 <li>Delivered a design 25% lighter than a 3-ply-per-side alternative (6.40 vs. 8.51 kg) while keeping minimum FoS at 2.0 or above.</li>
 <li>Traced peak deformation to an unsupported front flange and proposed added structure and weight cuts for the next iteration.</li>
 </ul>
-<dl style="margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #E3E5E8; border: 1px solid #E3E5E8">
+</div>
+<div style="flex: 1 1 340px; min-width: 0">
+<dl style="margin: 30px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #E3E5E8; border: 1px solid #E3E5E8">
 <div style="background: #FFFFFF; padding: 14px"><dt style="font-family: Inter, system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Min factor of safety</dt><dd style="margin: 2px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 600">2.0</dd></div>
 <div style="background: #FFFFFF; padding: 14px"><dt style="font-family: Inter, system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Total mass</dt><dd style="margin: 2px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 600">6.40 kg</dd></div>
 <div style="background: #FFFFFF; padding: 14px"><dt style="font-family: Inter, system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Areal weight</dt><dd style="margin: 2px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 600">2.80 kg/m²</dd></div>
@@ -95,15 +116,10 @@ article{scroll-margin-top:72px}
 <p style="margin: 20px 0 0; font-family: Inter, system-ui, sans-serif; font-size: 12px; color: #5B5F68">SolidWorks · Ansys Mechanical · Ansys Discovery · Composite PrepPost</p>
 </div>
 </div>
+</div>
 <div style="margin-top: 48px">
 <h4 style="margin: 0 0 6px; font-size: 18px; font-weight: 600">Impact load cases</h4>
-<p style="margin: 0 0 20px; color: #3E424B">Each case applies 10 kN over a 600 × 100 mm patch, with the opposite side fixed. All five pass.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 12px">
-<figure style="margin: 0"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden"><img src="images/cs-rear.jpg" alt="Ansys total deformation, rear impact" style="display: block; width: 100%; height: 170px; object-fit: cover"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">Rear · 5.1 mm</figcaption></figure>
-<figure style="margin: 0"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden"><img src="images/cs-side-front.jpg" alt="Ansys total deformation, side-front impact" style="display: block; width: 100%; height: 170px; object-fit: cover"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">Side-front · 5.9 mm</figcaption></figure>
-<figure style="margin: 0"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden"><img src="images/cs-side-mid.jpg" alt="Ansys total deformation, side-mid impact" style="display: block; width: 100%; height: 170px; object-fit: cover"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">Side-mid · 9.4 mm (worst case)</figcaption></figure>
-<figure style="margin: 0"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden"><img src="images/cs-deform.jpg" alt="Ansys total deformation, side-rear impact" style="display: block; width: 100%; height: 170px; object-fit: cover"></div><figcaption style="padding: 8px 2px 0; font-size: 13px; color: #5B5F68">Side-rear · 9.1 mm</figcaption></figure>
-</div>
+<p style="margin: 0 0 20px; color: #3E424B">Each case applies 10 kN over a 600 × 100 mm patch, with the opposite side fixed. All five pass; deformation plots for each are in the gallery above.</p>
 <div style="margin-top: 24px; overflow-x: auto">
 <table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px">
 <thead><tr><th style="text-align: left; padding: 10px 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68; font-weight: 600; border-bottom: 1px solid #16181D">Case</th><th style="text-align: left; padding: 10px 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68; font-weight: 600; border-bottom: 1px solid #16181D">Load on</th><th style="text-align: left; padding: 10px 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68; font-weight: 600; border-bottom: 1px solid #16181D">Fixed support</th><th style="text-align: left; padding: 10px 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68; font-weight: 600; border-bottom: 1px solid #16181D">Max deformation</th><th style="text-align: left; padding: 10px 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68; font-weight: 600; border-bottom: 1px solid #16181D">Min FoS</th></tr></thead>
@@ -309,5 +325,13 @@ article{scroll-margin-top:72px}
 </footer>
 
 </div>
+<script>
+(function(){var t=document.getElementById('cs-track');if(!t)return;var s=t.querySelectorAll('.cs-slide'),p=document.getElementById('cs-prev'),n=document.getElementById('cs-next'),c=document.getElementById('cs-count');
+function idx(){var x=t.scrollLeft,b=0,d=1e9;s.forEach(function(e,i){var k=Math.abs(e.offsetLeft-t.offsetLeft-x);if(k<d){d=k;b=i}});return b}
+function go(i){i=Math.max(0,Math.min(s.length-1,i));t.scrollTo({left:s[i].offsetLeft-t.offsetLeft})}
+function up(){var i=idx();c.textContent=(i+1)+' / '+s.length;p.disabled=i===0;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4}
+p.addEventListener('click',function(){go(idx()-1)});n.addEventListener('click',function(){go(idx()+1)});
+t.addEventListener('scroll',function(){window.requestAnimationFrame(up)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1)}});up();})();
+</script>
 </body>
 </html>
