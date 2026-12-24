@@ -63,3 +63,21 @@ h4{font-weight:600}
 .pnav a:hover{border-color:#1F3A5F}.pnav a.next{text-align:right;grid-column:2}
 .pnav small{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#5B5F68}.pnav strong{font-family:'Source Serif 4',Georgia,serif;font-size:20px;font-weight:600}
 @media (max-width:600px){.pnav{grid-template-columns:minmax(0,1fr)}.pnav a.next{grid-column:1}}
+
+/* copy-email buttons */
+.copy-btn{position:relative;overflow:hidden;gap:0 !important;transition:background-color .25s ease,border-color .25s ease,color .25s ease,transform .15s ease}
+.copy-btn:active{transform:scale(.96)}
+.copy-btn .cb-face{display:inline-flex;align-items:center;gap:8px;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .25s ease}
+.copy-btn .cb-done{position:absolute;inset:0;justify-content:center;transform:translateY(110%);opacity:0}
+.copy-btn.copied{background:#1F3A5F !important;border-color:#1F3A5F !important;color:#FFFFFF !important}
+.copy-btn.copied .cb-idle{transform:translateY(-110%);opacity:0}
+.copy-btn.copied .cb-done{transform:translateY(0);opacity:1}
+.copy-btn .ck{stroke-dasharray:24;stroke-dashoffset:24}
+.copy-btn.copied .ck{animation:ck .4s .12s ease-out forwards}
+@keyframes ck{to{stroke-dashoffset:0}}
+.toast{font-family:'DM Sans',system-ui,sans-serif;position:fixed;left:50%;bottom:28px;z-index:50;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:12px;background:#16181D;color:#FFFFFF;box-shadow:0 10px 30px rgba(22,24,29,.22);font-size:15px;line-height:1.35;pointer-events:none;opacity:0;transform:translate(-50%,16px) scale(.97);transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.toast strong{display:block;font-weight:600}.toast-addr{display:block;color:#B8C7DC;font-size:14px}
+.toast-icon{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#2F6FB0;flex:none}
+.toast .ck{stroke-dasharray:24;stroke-dashoffset:24}.toast.show .ck{animation:ck .45s .15s ease-out forwards}
+@media (prefers-reduced-motion:reduce){.copy-btn,.copy-btn .cb-face,.toast{transition:none}.copy-btn .ck,.toast .ck{animation:none;stroke-dashoffset:0}}
