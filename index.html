@@ -12,6 +12,7 @@ body{margin:0;background:#FFFFFF}
 a{color:#1F3A5F}a:hover{color:#142840}
 html{scroll-behavior:smooth}
 article{scroll-margin-top:72px}
+@media (max-width:700px){.hero{padding-top:40px !important}.hero-photo{order:-1;flex:0 0 200px !important}}
 .cs-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:8px;scrollbar-width:thin}
 .cs-track:focus-visible{outline:2px solid #1F3A5F;outline-offset:4px}
 .cs-slide{margin:0;flex:0 0 calc(50% - 6px);scroll-snap-align:start}
@@ -41,7 +42,7 @@ article{scroll-margin-top:72px}
 
 <main id="top" style="max-width: 1200px; margin: 0 auto; padding: 0 32px">
 
-<section aria-labelledby="hero-title" style="padding: 72px 0 64px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end">
+<section class="hero" aria-labelledby="hero-title" style="padding: 64px 0 64px; display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: center">
 <div style="flex: 999 1 560px; min-width: 0">
 <p style="margin: 0 0 20px; font-family: Inter, system-ui, sans-serif; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: #1F3A5F">Mechanical Engineering · UC Berkeley · Class of Dec 2027</p>
 <h1 id="hero-title" style="margin: 0; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: clamp(36px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.02em">Sage Lizarondo</h1>
@@ -51,6 +52,9 @@ article{scroll-margin-top:72px}
 <a href="Sage_Lizarondo_Resume.pdf" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 1.5px solid #16181D; color: #16181D; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 4px">Download resume</a>
 </div>
 </div>
+<figure class="hero-photo" style="margin: 0; flex: 0 1 320px">
+<img src="images/headshot.jpg" alt="Portrait of Sage Lizarondo" width="800" height="1000" style="display: block; width: 100%; height: auto; border-radius: 8px">
+</figure>
 </section>
 
 <div id="work" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; border-top: 1px solid #16181D; padding-top: 18px">
