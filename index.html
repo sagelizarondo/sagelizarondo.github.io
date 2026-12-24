@@ -7,54 +7,16 @@
 <meta name="description" content="Sage Lizarondo — Mechanical Engineering student at UC Berkeley. Projects in composites, FEA, CAD and prototyping.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#FFFFFF}
-a{color:#1F3A5F}a:hover{color:#142840}
-html{scroll-behavior:smooth}
-article{scroll-margin-top:72px}
-.tiles{flex:1 1 100%;min-width:0;display:grid;gap:16px 12px;align-items:start}
-.tiles.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.tiles.t3 .tile.wide{grid-column:span 2}.tiles.t3 .tile.wide .frame{aspect-ratio:8.1 / 3}
-.tile{margin:0}.tile.wide{grid-column:1 / -1}
-.tile .frame{aspect-ratio:4 / 3;border-radius:6px;overflow:hidden;background:#F1F2F4;border:1px solid #E3E5E8}
-.tile.wide .frame{aspect-ratio:16 / 7}
-.tile img{display:block;width:100%;height:100%;object-fit:cover}
-.tile.fit .frame{background:#FFFFFF}.tile.flush img{padding:2px !important}.tile.fit img{object-fit:contain;padding:8px;box-sizing:border-box}
-@media (max-width:900px){.tiles.t4,.tiles.t3{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.t3 .tile.wide{grid-column:1 / -1}.tiles.t3 .tile.wide .frame{aspect-ratio:16 / 7;height:auto}}
-@media (max-width:560px){.tiles.t4,.tiles.t3{grid-template-columns:minmax(0,1fr)}}
-.cs-wrap{position:relative}
-.cs-wrap::before,.cs-wrap::after{content:"";position:absolute;top:0;bottom:8px;width:64px;pointer-events:none;z-index:2;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);transition:opacity .25s}
-.cs-wrap::before{left:0;background:linear-gradient(to right,rgba(255,255,255,.95),rgba(255,255,255,0));-webkit-mask-image:linear-gradient(to right,#000,transparent);mask-image:linear-gradient(to right,#000,transparent)}
-.cs-wrap::after{right:0;background:linear-gradient(to left,rgba(255,255,255,.95),rgba(255,255,255,0));-webkit-mask-image:linear-gradient(to left,#000,transparent);mask-image:linear-gradient(to left,#000,transparent)}
-.cs-wrap.at-start::before,.cs-wrap.at-end::after{opacity:0}
-.cs-track figcaption{min-height:2.6em}
-.bottom-fade{position:fixed;left:0;right:0;bottom:0;height:64px;pointer-events:none;z-index:5;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);background:linear-gradient(to top,rgba(255,255,255,.85),rgba(255,255,255,0));-webkit-mask-image:linear-gradient(to top,#000 20%,transparent);mask-image:linear-gradient(to top,#000 20%,transparent);transition:opacity .3s}
-.bottom-fade.hide{opacity:0}
-.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.status{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;background:#EEF2F7;color:#142840;font-weight:600}
-.status::before{content:"";width:7px;height:7px;border-radius:50%;background:#2F6FB0}
-@media (max-width:700px){.hero{padding-top:40px !important}.hero-photo{order:-1;flex:0 0 200px !important}}
-.cs-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:8px;scrollbar-width:thin}
-.cs-track:focus-visible{outline:2px solid #1F3A5F;outline-offset:4px}
-.cs-slide{margin:0;flex:0 0 calc(50% - 6px);scroll-snap-align:start}
-@media (max-width:900px){.cs-slide{flex-basis:88%}}
-@media (max-width:640px){.cs-slide{flex-basis:92%}.cs-slide img{height:240px !important}}
-#cs-prev:hover,#cs-next:hover{background:#EEF2F7 !important}
-#cs-prev:disabled,#cs-next:disabled{opacity:.4;cursor:default}
-.jump a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid #D5D9DF;border-radius:999px;color:#1F3A5F;text-decoration:none;font-size:14px;white-space:nowrap}
-.jump a:hover{background:#EEF2F7;color:#142840}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <div style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #16181D; background: #FFFFFF; min-height: 100vh; font-size: 17px; line-height: 1.6">
 
 <header style="position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.96); border-bottom: 1px solid #E3E5E8">
 <nav aria-label="Primary" style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
-<a href="#top" style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 20px; color: #16181D; text-decoration: none; letter-spacing: -0.01em">Sage Lizarondo</a>
+<a href="index.html" style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 20px; color: #16181D; text-decoration: none; letter-spacing: -0.01em">Sage Lizarondo</a>
 <div style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em">
-<a href="#work" style="color: #3E424B; text-decoration: none; padding: 12px 0">Work</a>
+<a href="#projects" style="color: #3E424B; text-decoration: none; padding: 12px 0">Projects</a>
 <a href="#skills" style="color: #3E424B; text-decoration: none; padding: 12px 0">Skills</a>
 <a href="#about" style="color: #3E424B; text-decoration: none; padding: 12px 0">About</a>
 <a href="#contact" style="color: #1F3A5F; text-decoration: none; padding: 12px 0">Contact</a>
@@ -64,272 +26,83 @@ article{scroll-margin-top:72px}
 
 <main id="top" style="max-width: 1200px; margin: 0 auto; padding: 0 32px">
 
-<section class="hero" aria-labelledby="hero-title" style="padding: 64px 0 64px; display: flex; flex-wrap: wrap; gap: 40px 48px; align-items: center">
+<section class="hero" aria-labelledby="hero-title" style="padding: 56px 0 56px; display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: center">
 <div style="flex: 999 1 520px; min-width: 0">
-<p style="margin: 0 0 20px; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: #1F3A5F">Mechanical Engineering · UC Berkeley · Class of Dec 2027</p>
-<h1 id="hero-title" style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(40px, 5.5vw, 60px); line-height: 1.1; letter-spacing: -0.02em">Sage Lizarondo</h1>
-<p style="margin: 28px 0 0; font-size: 18px; color: #3E424B">Mechanical engineering student at UC Berkeley focused on structural design, composites and experimental testing. I like taking a part all the way from a SolidWorks model and Ansys simulation to 3D-printed hardware, then proving it on the bench with load cells, sensors and my own data-acquisition code.</p>
-<p style="margin: 16px 0 0; font-size: 18px; color: #3E424B">On CalSol, Berkeley's solar vehicle team, I designed and simulated a carbon-fiber composite occupant cell for the chassis. In my coursework I've built test rigs for bioinspired drone rotors, a wind turbine and an IoT device, and I'm now iterating on my best-performing rotor design. I'm seeking Summer 2027 internships in mechanical design, structures or test engineering.</p>
-<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px">
-<a href="#work" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #16181D; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 4px">See projects</a>
-<a href="Sage_Lizarondo_Resume.pdf" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 1.5px solid #16181D; color: #16181D; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 4px">Download resume</a>
+<p style="margin: 0 0 18px; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; color: #1F3A5F">Mechanical Engineering · UC Berkeley · Class of Dec 2027</p>
+<h1 id="hero-title" style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(44px, 6vw, 68px); line-height: 1.05; letter-spacing: -0.02em">Sage Lizarondo</h1>
+<p style="margin: 22px 0 0; max-width: 620px; font-size: 21px; line-height: 1.5; color: #3E424B">Structural design, composites and hands-on testing, from Ansys models to parts proven on the bench.</p>
+<p style="margin: 18px 0 0; font-size: 15px; color: #5B5F68">Chassis team, CalSol Solar Vehicle&nbsp;&nbsp;·&nbsp;&nbsp;Seeking Summer 2027 internships</p>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#projects" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 4px; background: #16181D; color: #FFFFFF">View projects</a>
+<a href="Sage_Lizarondo_Resume.pdf" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 4px; border: 1.5px solid #16181D; color: #16181D">Resume (PDF)</a>
+<a href="https://www.linkedin.com/in/sagelizarondo" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 4px; border: 1.5px solid #D5D9DF; color: #1F3A5F">LinkedIn</a>
 </div>
 </div>
-<figure class="hero-photo" style="margin: 0; flex: 0 1 320px">
+<figure class="hero-photo" style="margin: 0; flex: 0 1 290px">
 <img src="images/headshot.jpg" alt="Portrait of Sage Lizarondo" width="800" height="1000" style="display: block; width: 100%; height: auto; border-radius: 8px">
 </figure>
 </section>
 
-<div id="work" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; border-top: 1px solid #16181D; padding-top: 18px">
-<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 36px; letter-spacing: -0.01em">Projects</h2>
-<p style="margin: 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; color: #5B5F68">Fall 2025 — present</p>
+<section id="projects" aria-labelledby="projects-title" style="border-top: 1px solid #16181D; padding: 18px 0 80px; scroll-margin-top: 72px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px">
+<h2 id="projects-title" style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 36px; letter-spacing: -0.01em">Projects</h2>
+<p style="margin: 0; font-size: 14px; color: #5B5F68">Fall 2025 — present · select a project for the full write-up</p>
 </div>
-<nav class="jump" aria-label="Jump to project" style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px">
-<a href="#calsol">01 Composite occupant cell</a>
-<a href="#rotors">02 UAV rotors</a>
-<a href="#turbine">03 Wind turbine</a>
-<a href="#strapper">04 The Strapper</a>
-<a href="#studyshield">05 StudyShield</a>
-</nav>
+<div class="pcards">
+<a class="pcard feature" href="projects/composite-occupant-cell.html">
+<div class="pimg"><img src="images/cs-model.jpg" alt="" loading="lazy"></div>
+<div class="pbody">
+<div class="peyebrow"><span style="color: #1F3A5F; font-weight: 600">01</span><span>CalSol Solar Vehicle · Chassis · Fall 2026</span></div>
+<h3 class="ptitle">Composite lower occupant cell</h3>
+<p class="psum">A carbon-fiber and aluminum-honeycomb sandwich structure for the driver's cell, checked against five 10 kN impact cases in Ansys.</p>
+<p class="pmetric">Min FoS 2.0 · 25% lighter than the 3-ply alternative</p>
+<span class="pmore">View project <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="pcard" href="projects/bioinspired-rotors.html">
+<div class="pimg"><img src="images/rt-props-v2.jpg" alt="" loading="lazy"></div>
+<div class="pbody">
+<div class="peyebrow"><span style="color: #1F3A5F; font-weight: 600">02</span><span>ME 103 · Fall 2026 – present</span><span class="status">In progress</span></div>
+<h3 class="ptitle">Bioinspired rotors for miniature UAVs</h3>
+<p class="psum">Five 3D-printed drone propellers modeled on insect wings and owl feathers, tested on a thrust, noise and power rig I built.</p>
+<p class="pmetric">Cicada rotor: −8.9 dBA and −34% power at equal thrust</p>
+<span class="pmore">View project <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="pcard" href="projects/wind-turbine.html">
+<div class="pimg"><img src="images/wt-photo.jpg" alt="" loading="lazy"></div>
+<div class="pbody">
+<div class="peyebrow"><span style="color: #1F3A5F; font-weight: 600">03</span><span>ENGIN 26 · Fall 2025</span></div>
+<h3 class="ptitle">Small-scale wind turbine</h3>
+<p class="psum">A 16-inch 3D-printed turbine with low-Reynolds blades, a spiral tower and a hand-shaped motor mount.</p>
+<p class="pmetric">1.5 W peak · 6,705 rpm · 1.46 N/mm tower stiffness</p>
+<span class="pmore">View project <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="pcard fit" href="projects/the-strapper.html">
+<div class="pimg"><img src="images/st-render.jpg" alt="" loading="lazy"></div>
+<div class="pbody">
+<div class="peyebrow"><span style="color: #1F3A5F; font-weight: 600">04</span><span>ENGIN 29 · Spring 2026</span></div>
+<h3 class="ptitle">The Strapper</h3>
+<p class="psum">A clamp-on gym organizer for the water bottle you already own, toleranced and drawn to ASME standards.</p>
+<p class="pmetric">5 ASME B4.1 fits · GD&amp;T per ASME Y14.5</p>
+<span class="pmore">View project <span aria-hidden="true">→</span></span>
+</div>
+</a>
+<a class="pcard" href="projects/studyshield.html">
+<div class="pimg"><img src="images/ss-photo.jpg" alt="" loading="lazy"></div>
+<div class="pbody">
+<div class="peyebrow"><span style="color: #1F3A5F; font-weight: 600">05</span><span>ME 100 · Spring 2026</span></div>
+<h3 class="ptitle">StudyShield</h3>
+<p class="psum">An ESP32 phone dock that detects when you pick up your phone mid-session and sends an alarm and push alert.</p>
+<p class="pmetric">Circuit design, wiring and enclosure CAD</p>
+<span class="pmore">View project <span aria-hidden="true">→</span></span>
+</div>
+</a>
+</div>
+</section>
 
-<!-- 01 CalSol -->
-<article id="calsol" aria-labelledby="p1" style="padding: 56px 0 72px; border-bottom: 1px solid #E3E5E8">
-<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #5B5F68">
-<span style="color: #1F3A5F; font-weight: 500">01</span><span>CalSol Solar Vehicle Team · Chassis</span><span>Fall 2026</span>
-</div>
-<h3 id="p1" style="margin: 12px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(26px, 3.2vw, 34px); line-height: 1.2; letter-spacing: -0.01em">Composite lower occupant cell</h3>
-<p style="margin: 14px 0 0; max-width: 760px; font-size: 18px; color: #3E424B">Designed and simulated a carbon-fiber / aluminum-honeycomb sandwich structure for the driver's lower occupant cell, then checked it against five 10 kN impact cases in Ansys.</p>
-<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 40px">
-<div style="flex: 1 1 100%; min-width: 0">
-<div class="cs-wrap at-start" id="cs-wrap">
-<div class="cs-track" id="cs-track" tabindex="0" role="region" aria-label="CalSol simulation images, scroll horizontally">
-<figure class="cs-slide"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden; border: 1px solid #E3E5E8"><img src="images/cs-model.jpg" alt="SolidWorks surface model of the lower occupant cell with front and rear bulkhead plates" loading="lazy" style="display: block; width: 100%; height: 300px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">My lower occupant cell model in SolidWorks.</figcaption></figure>
-<figure class="cs-slide"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden; border: 1px solid #E3E5E8"><img src="images/cs-front-def.jpg" alt="Ansys total deformation plot for the front impact case, maximum 7.6 mm at the front panel corner" loading="lazy" style="display: block; width: 100%; height: 300px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">Front impact: 7.6 mm max, at the unsupported front flange.</figcaption></figure>
-<figure class="cs-slide"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden; border: 1px solid #E3E5E8"><img src="images/cs-front-irf.jpg" alt="Ansys inverse reserve factor plot for the front impact, maximum 0.24 near the load patch" loading="lazy" style="display: block; width: 100%; height: 300px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">Front impact IRF: 0.24 max, FoS ≈ 4.2.</figcaption></figure>
-<figure class="cs-slide"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden; border: 1px solid #E3E5E8"><img src="images/cs-side-front-irf.jpg" alt="Ansys inverse reserve factor plot for the side-front impact, maximum 0.50" loading="lazy" style="display: block; width: 100%; height: 300px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">Side-front IRF: 0.50 max, the governing case at FoS 2.0.</figcaption></figure>
-<figure class="cs-slide"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden; border: 1px solid #E3E5E8"><img src="images/cs-rear.jpg" alt="Ansys total deformation, rear impact" loading="lazy" style="display: block; width: 100%; height: 300px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">Rear impact: 5.1 mm max deformation.</figcaption></figure>
-<figure class="cs-slide"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden; border: 1px solid #E3E5E8"><img src="images/cs-side-front.jpg" alt="Ansys total deformation, side-front impact" loading="lazy" style="display: block; width: 100%; height: 300px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">Side-front impact: 5.9 mm max deformation.</figcaption></figure>
-<figure class="cs-slide"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden; border: 1px solid #E3E5E8"><img src="images/cs-side-mid.jpg" alt="Ansys total deformation, side-mid impact" loading="lazy" style="display: block; width: 100%; height: 300px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">Side-mid impact: 9.4 mm (worst case) max deformation.</figcaption></figure>
-<figure class="cs-slide"><div style="background: #F1F2F4; border-radius: 6px; overflow: hidden; border: 1px solid #E3E5E8"><img src="images/cs-deform.jpg" alt="Ansys total deformation, side-rear impact" loading="lazy" style="display: block; width: 100%; height: 300px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">Side-rear impact: 9.1 mm max deformation.</figcaption></figure>
-<figure class="cs-slide"><div style="background: #FFFFFF; border-radius: 6px; overflow: hidden; border: 1px solid #E3E5E8"><img src="images/cs-stackup.jpg" alt="Ansys Composite PrepPost stackup properties showing the five-layer prepreg and honeycomb layup" loading="lazy" style="display: block; width: 100%; height: 300px; object-fit: contain"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">Layup defined in Ansys Composite PrepPost: [0 / 45 / core / 45 / 0].</figcaption></figure>
-</div>
-</div>
-<div style="margin-top: 12px; display: flex; align-items: center; gap: 12px">
-<button type="button" id="cs-prev" aria-label="Previous image" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #D5D9DF; border-radius: 999px; background: #FFFFFF; color: #1F3A5F; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-<button type="button" id="cs-next" aria-label="Next image" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #D5D9DF; border-radius: 999px; background: #FFFFFF; color: #1F3A5F; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-<span id="cs-count" style="font-size: 13px; color: #5B5F68">1 / 9</span>
-</div>
-</div>
-<dl class="stats" style="flex: 1 1 100%; margin: 4px 0 0; display: grid; gap: 1px; background: #E3E5E8; border: 1px solid #E3E5E8">
-<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Min factor of safety</dt><dd style="margin: 2px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 20px; font-weight: 600">2.0</dd></div>
-<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Total mass</dt><dd style="margin: 2px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 20px; font-weight: 600">6.40 kg</dd></div>
-<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Areal weight</dt><dd style="margin: 2px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 20px; font-weight: 600">2.80 kg/m²</dd></div>
-<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Max deformation</dt><dd style="margin: 2px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 20px; font-weight: 600">9.4 mm</dd></div>
-</dl>
-<div style="flex: 1 1 100%; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px 48px">
-<div style="flex: 999 1 460px; min-width: 0">
-<h4 style="margin: 0 0 10px; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #5B5F68">What I did</h4>
-<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px">
-<li>Modeled the cell in SolidWorks and repaired un-knit surfaces in Ansys Discovery with manual bonded connections.</li>
-<li>Researched ply orientation (0° / 90° / ±45°) and chose a symmetric [0 / 45 / core / 45 / 0] layup of NT-350HT woven prepreg over ¾" 5052 honeycomb.</li>
-<li>Ran front, rear and three side impacts (10 kN on a 600 × 100 mm patch) and evaluated ply failure with Max Stress and Puck criteria.</li>
-<li>Delivered a design 25% lighter than a 3-ply-per-side alternative (6.40 vs. 8.51 kg) while keeping minimum FoS at 2.0 or above.</li>
-<li>Traced peak deformation to an unsupported front flange and proposed added structure and weight cuts for the next iteration.</li>
-</ul>
-</div>
-<div style="flex: 1 1 340px; min-width: 0">
-<div style="margin: 30px 0 0; padding: 16px 18px; background: #EEF2F7; border-radius: 4px">
-<h4 style="margin: 0 0 6px; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #142840">My role</h4>
-<p style="margin: 0; font-size: 16px; color: #3E424B">Individual design within a three-person chassis onboarding group: each of us modeled and analyzed our own lower occupant cell. This is my model (Model 1), from CAD through layup and all five load cases.</p>
-</div>
-<p style="margin: 20px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 14px; color: #5B5F68">SolidWorks · Ansys Mechanical · Ansys Discovery · Composite PrepPost</p>
-</div>
-</div>
-</div>
-<div style="margin-top: 48px">
-<h4 style="margin: 0 0 6px; font-size: 18px; font-weight: 600">Impact load cases</h4>
-<p style="margin: 0 0 20px; color: #3E424B">Each case applies 10 kN over a 600 × 100 mm patch, with the opposite side fixed. All five pass; deformation plots for each are in the gallery above.</p>
-<div style="margin-top: 24px; overflow-x: auto">
-<table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px">
-<thead><tr><th style="text-align: left; padding: 10px 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #5B5F68; font-weight: 600; border-bottom: 1px solid #16181D">Case</th><th style="text-align: left; padding: 10px 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #5B5F68; font-weight: 600; border-bottom: 1px solid #16181D">Load on</th><th style="text-align: left; padding: 10px 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #5B5F68; font-weight: 600; border-bottom: 1px solid #16181D">Fixed support</th><th style="text-align: left; padding: 10px 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #5B5F68; font-weight: 600; border-bottom: 1px solid #16181D">Max deformation</th><th style="text-align: left; padding: 10px 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #5B5F68; font-weight: 600; border-bottom: 1px solid #16181D">Min FoS</th></tr></thead>
-<tbody>
-<tr><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8"><strong style="font-weight: 600">Front</strong></td><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8">Front plate</td><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8">Back plate</td><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8">7.6 mm</td><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8">4.2</td></tr>
-<tr><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8"><strong style="font-weight: 600">Rear</strong></td><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8">Back plate</td><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8">Front plate</td><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8">5.1 mm</td><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8">5.0</td></tr>
-<tr><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8"><strong style="font-weight: 600">Side-front</strong></td><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8">Sidewall, front</td><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8">Opposite wall</td><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8">5.9 mm</td><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8">2.0</td></tr>
-<tr><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8"><strong style="font-weight: 600">Side-mid</strong></td><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8">Sidewall, middle</td><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8">Opposite wall</td><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8">9.4 mm</td><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8">2.5</td></tr>
-<tr><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8"><strong style="font-weight: 600">Side-rear</strong></td><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8">Sidewall, rear</td><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8">Opposite wall</td><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8">9.1 mm</td><td style="padding: 10px 12px; border-bottom: 1px solid #E3E5E8">2.7</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-</article>
-
-<!-- 02 Bioinspired rotors -->
-<article id="rotors" aria-labelledby="p5" style="padding: 56px 0 72px; border-bottom: 1px solid #E3E5E8">
-<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #5B5F68">
-<span style="color: #1F3A5F; font-weight: 500">02</span><span>ME 103 · Experiments &amp; Measurements</span><span>Fall 2026 – present · Team of 4</span><span class="status">In progress</span>
-</div>
-<h3 id="p5" style="margin: 12px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(26px, 3.2vw, 34px); line-height: 1.2; letter-spacing: -0.01em">Bioinspired rotors for miniature UAVs</h3>
-<p style="margin: 14px 0 0; max-width: 760px; font-size: 18px; color: #3E424B">Five 3D-printed drone propellers shaped after cicada and lacewing wings and owl feather serrations, tested on a stand I built to measure thrust, noise and power at the same time. At equal thrust, the cicada-wing rotor was 8.9 dBA quieter and used 34% less power than the baseline.</p>
-<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 40px">
-<div class="tiles t3">
-<figure class="tile fit"><div class="frame"><img src="images/rt-props-v2.jpg" alt="Five black 3D-printed two-blade propellers: baseline, lacewing, cicada, small serrations and large serrations" loading="lazy"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">The five rotors I printed: baseline, lacewing, cicada, small and large serrations.</figcaption></figure>
-<figure class="tile"><div class="frame"><img src="images/rt-stand-side.jpg" alt="Side view of the test stand: bar load cell clamped to a desk with the motor and propeller on a standoff at its free end" loading="lazy"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">Load-cell test stand, side view.</figcaption></figure>
-<figure class="tile"><div class="frame"><img src="images/rt-stand-top.jpg" alt="Top view of the test stand wiring: breadboard with ESP32, HX711 and INA260, ESC and motor on the load cell" loading="lazy"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">The ESP32 and sensor wiring I built.</figcaption></figure>
-<figure class="tile fit"><div class="frame"><img src="images/rt-broadband.jpg" alt="Plot of broadband noise level versus rotational speed; cicada points fall below the baseline fit line" loading="lazy"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">Broadband noise vs. speed: the cicada sits below the baseline line.</figcaption></figure>
-<figure class="tile fit wide"><div class="frame"><img src="images/rt-thrust-noise.jpg" alt="Plots of thrust versus rotational speed and A-weighted sound level versus thrust for the five rotors" loading="lazy"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">Thrust vs. speed (left) and noise vs. thrust (right).</figcaption></figure>
-</div>
-<dl class="stats" style="flex: 1 1 100%; margin: 4px 0 0; display: grid; gap: 1px; background: #E3E5E8; border: 1px solid #E3E5E8">
-<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Noise at 50 g thrust</dt><dd style="margin: 2px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 20px; font-weight: 600">−8.9 dBA</dd></div>
-<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Power at 50 g thrust</dt><dd style="margin: 2px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 20px; font-weight: 600">−34%</dd></div>
-<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Thrust per RPM²</dt><dd style="margin: 2px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 20px; font-weight: 600">+47%</dd></div>
-<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Thrust repeatability</dt><dd style="margin: 2px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 20px; font-weight: 600">±3.4%</dd></div>
-</dl>
-<div style="flex: 1 1 100%; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px 48px">
-<div style="flex: 999 1 460px; min-width: 0">
-<h4 style="margin: 0 0 10px; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #5B5F68">What I did</h4>
-<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px">
-<li>Designed the experiment to compare noise, thrust and power across 5 candidate rotors at equal thrust (50 g), the condition a hovering drone actually runs at.</li>
-<li>Built the integrated test rig: 3D printed all five rotors and a SolidWorks-designed motor mount, wired the motor, load cell, INA260 power sensor and INMP441 MEMS microphone to an ESP32, and wrote Arduino software to log time-series data.</li>
-<li>Calibrated the load cell (2,319 counts/g, residuals ≤ 0.6 g) and corrected zero drift in every run.</li>
-<li>Wrote Python analysis to extract rotational speed from the audio spectrum, fit thrust curves (T = k·RPM²) and compare every design at equal thrust; quantified repeatability within 3.4% in thrust and 0.2 dBA.</li>
-<li>Diagnosed a failed first prototype (serrations cut into the blade lost 41% of thrust) and led the redesign.</li>
-</ul>
-<div style="margin: 24px 0 0; padding: 16px 18px; border: 1px solid #D5D9DF; border-radius: 4px">
-<h4 style="margin: 0 0 6px; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #142840">Next steps</h4>
-<p style="margin: 0; font-size: 16px; color: #3E424B">The course project is complete, and I'm continuing on my own: designing and testing further iterations of the cicada-wing rotor, the best performer, to push its noise and efficiency gains further.</p>
-</div>
-</div>
-<div style="flex: 1 1 340px; min-width: 0">
-<div style="margin: 30px 0 0; padding: 16px 18px; background: #EEF2F7; border-radius: 4px">
-<h4 style="margin: 0 0 6px; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #142840">My role</h4>
-<p style="margin: 0; font-size: 16px; color: #3E424B">I led the project: concept, experiment design, rotor and motor-mount design and printing, electronics and test software, data analysis and most of the final paper.</p>
-</div>
-<p style="margin: 20px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 14px; color: #5B5F68">SolidWorks · ESP32 · Arduino · Python (NumPy, SciPy) · HX711 load cell · INA260 · INMP441 MEMS mic · Bambu Lab A1 · PLA</p>
-<a href="papers/Lizarondo_Bioinspired_Rotors_for_Miniature_UAVs.pdf" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; padding: 0 18px; border: 1.5px solid #1F3A5F; border-radius: 4px; color: #1F3A5F; text-decoration: none; font-weight: 600; font-size: 14px">Read the full paper (PDF)</a>
-</div>
-</div>
-</div>
-</article>
-
-<!-- 03 Wind turbine -->
-<article id="turbine" aria-labelledby="p2" style="padding: 56px 0 72px; border-bottom: 1px solid #E3E5E8">
-<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #5B5F68">
-<span style="color: #1F3A5F; font-weight: 500">03</span><span>ENGIN 26 · 3D Modeling for Design</span><span>Fall 2025 · Team of 6</span>
-</div>
-<h3 id="p2" style="margin: 12px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(26px, 3.2vw, 34px); line-height: 1.2; letter-spacing: -0.01em">Small-scale wind turbine</h3>
-<p style="margin: 14px 0 0; max-width: 760px; font-size: 18px; color: #3E424B">A 3D-printed, 16-inch turbine built to make as much power as possible while staying stiff and light — with a spiral tower and a hand-shaped motor mount that grips the generator.</p>
-<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 40px">
-<div class="tiles t4">
-<figure class="tile"><div class="frame"><img src="images/wt-photo.jpg" alt="The finished printed turbine tower with its spiral column and perforated base on a lab bench" loading="lazy"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">Printed tower, ready for testing.</figcaption></figure>
-<figure class="tile fit"><div class="frame"><img src="images/wt-hand.jpg" alt="SolidWorks model of the hand-shaped motor mount with fingers wrapping the generator bore" loading="lazy"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">The hand-shaped motor mount I modeled.</figcaption></figure>
-<figure class="tile fit"><div class="frame"><img src="images/wt-render.jpg" alt="Isometric render of the spiral turbine tower on a perforated trapezoidal base" loading="lazy"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">Tower assembly in SolidWorks.</figcaption></figure>
-<figure class="tile fit"><div class="frame"><img src="images/wt-fea.jpg" alt="SolidWorks FEA displacement plot of the tower under a 5 lb load" loading="lazy"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">FEA displacement under a 5 lb load.</figcaption></figure>
-</div>
-<dl class="stats" style="flex: 1 1 100%; margin: 4px 0 0; display: grid; gap: 1px; background: #E3E5E8; border: 1px solid #E3E5E8">
-<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Peak power</dt><dd style="margin: 2px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 20px; font-weight: 600">1.5 W</dd></div>
-<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Max speed</dt><dd style="margin: 2px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 20px; font-weight: 600">6,705 rpm</dd></div>
-<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Tower mass</dt><dd style="margin: 2px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 20px; font-weight: 600">321 g</dd></div>
-<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Tower stiffness</dt><dd style="margin: 2px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 20px; font-weight: 600">1.46 N/mm</dd></div>
-</dl>
-<div style="flex: 1 1 100%; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px 48px">
-<div style="flex: 999 1 460px; min-width: 0">
-<h4 style="margin: 0 0 10px; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #5B5F68">What I did</h4>
-<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px">
-<li>Designed and tested a 3-blade turbine and 16 in tower in SolidWorks under 17 in³ material and 9 × 9 in print-bed constraints; printed in ABS.</li>
-<li>Developed low-Reynolds-number blades using an EYO9-8 airfoil, tapered chord (1.2 → 0.6 in) and non-uniform twist (18° → 4°), reaching 1.5 W peak at 4.75 V and 6,705 RPM in 25 mph wind.</li>
-<li>Validated the tower with SolidWorks FEA (displacement, stress, factor of safety) and dial-indicator load testing to 1 kg, measuring 1.46 N/mm stiffness at 321 g tower mass.</li>
-<li>Modeled the hand-shaped motor mount, whose revolved "fingers" and bored palm hold the generator without fasteners.</li>
-</ul>
-</div>
-<div style="flex: 1 1 340px; min-width: 0">
-<div style="margin: 30px 0 0; padding: 16px 18px; background: #EEF2F7; border-radius: 4px">
-<h4 style="margin: 0 0 6px; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #142840">My role</h4>
-<p style="margin: 0; font-size: 16px; color: #3E424B">Team of six. I contributed across blade and tower design, FEA and load testing, and modeled the motor mount.</p>
-</div>
-<p style="margin: 20px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 14px; color: #5B5F68">SolidWorks · SolidWorks Simulation · Prusa MK3S+ · ABS · Load box &amp; tachometer</p>
-</div>
-</div>
-</div>
-</article>
-
-<!-- 04 Strapper -->
-<article id="strapper" aria-labelledby="p3" style="padding: 56px 0 72px; border-bottom: 1px solid #E3E5E8">
-<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #5B5F68">
-<span style="color: #1F3A5F; font-weight: 500">04</span><span>ENGIN 29 · Manufacturing &amp; Design Communication</span><span>Spring 2026</span><span>Team project</span>
-</div>
-<h3 id="p3" style="margin: 12px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(26px, 3.2vw, 34px); line-height: 1.2; letter-spacing: -0.01em">The Strapper</h3>
-<p style="margin: 14px 0 0; max-width: 760px; font-size: 18px; color: #3E424B">A clamp-on organizer that turns the water bottle you already own into a gym carry system — magnetic phone mount, carabiner and swappable attachments, so nothing ends up on the gym floor.</p>
-<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 40px">
-<div class="tiles t4">
-<figure class="tile fit"><div class="frame"><img src="images/st-render.jpg" alt="CAD render of the Strapper clamp with carabiner mounted on a blue water bottle" loading="lazy"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">Final CAD on a water bottle.</figcaption></figure>
-<figure class="tile"><div class="frame"><img src="images/st-photo.jpg" alt="Printed Strapper prototype holding a phone on an outdoor table" loading="lazy"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">Working prototype.</figcaption></figure>
-<figure class="tile"><div class="frame"><img src="images/st-parts.jpg" alt="Laid-out PLA prototype iterations of clamps, latches and attachments" loading="lazy"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">Prototype iterations.</figcaption></figure>
-<figure class="tile fit flush"><a class="frame" href="images/st-drawing.jpg" target="_blank" rel="noopener" style="display: block" aria-label="Open the full-size GD&amp;T drawing"><img src="images/st-drawing.jpg" alt="Engineering drawing of the Strapper assembly with GD&amp;T callouts and section view" loading="lazy"></a><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">GD&amp;T drawing (click to enlarge).</figcaption></figure>
-</div>
-<div style="flex: 1 1 100%; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px 48px">
-<div style="flex: 999 1 460px; min-width: 0">
-<h4 style="margin: 0 0 10px; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #5B5F68">Engineering highlights</h4>
-<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px">
-<li>Specified 5 fits per ASME B4.1: RC4 running fit on the hinge pin, LC2 locational clearance on the dowels, a snap-fit latch and a compliant bottle clamp.</li>
-<li>Applied GD&amp;T per ASME Y14.5 from three functional datums — cylindricity on the bottle bore, position on pin holes, perpendicularity on the phone platform.</li>
-<li>Redesigned the latch after the first version cracked; tuned clamp tolerance to fit Ø84–86 mm bottles.</li>
-<li>Selected PLA/FDM for prototyping and outlined a move to injection molding for production.</li>
-</ul>
-</div>
-<div style="flex: 1 1 340px; min-width: 0">
-<div style="margin: 30px 0 0; padding: 16px 18px; background: #EEF2F7; border-radius: 4px">
-<h4 style="margin: 0 0 6px; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #142840">My role</h4>
-<p style="margin: 0; font-size: 16px; color: #3E424B">I proposed the original concept, and our team developed it together, sharing the CAD, prototyping, tolerancing and GD&amp;T, and documentation.</p>
-</div>
-<p style="margin: 20px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 14px; color: #5B5F68">SolidWorks · GD&amp;T (ASME Y14.5) · ASME B4.1 fits · FDM / PLA</p>
-</div>
-</div>
-</div>
-</article>
-
-<!-- 05 StudyShield -->
-<article id="studyshield" aria-labelledby="p4" style="padding: 56px 0 72px">
-<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #5B5F68">
-<span style="color: #1F3A5F; font-weight: 500">05</span><span>ME 100 · Electronics for the Internet of Things</span><span>Spring 2026 · Team of 3</span>
-</div>
-<h3 id="p4" style="margin: 12px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(26px, 3.2vw, 34px); line-height: 1.2; letter-spacing: -0.01em">StudyShield</h3>
-<p style="margin: 14px 0 0; max-width: 760px; font-size: 18px; color: #3E424B">An ESP32 phone dock that notices when you pick up your phone mid-study session — and calls you out with an alarm and a push notification.</p>
-<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 40px">
-<div class="tiles t4">
-<figure class="tile fit"><div class="frame"><img src="images/ss-render.jpg" alt="CAD render of the StudyShield angled phone dock" loading="lazy"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">Enclosure CAD with the phone cradle.</figcaption></figure>
-<figure class="tile"><div class="frame"><img src="images/ss-photo.jpg" alt="Printed StudyShield dock on a table, connected by cable" loading="lazy"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">Printed and assembled device.</figcaption></figure>
-<figure class="tile"><div class="frame"><img src="images/ss-board.jpg" alt="Breadboard prototype with ESP32, amplifier and speaker" loading="lazy"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">Breadboard prototype I wired.</figcaption></figure>
-<figure class="tile fit"><div class="frame"><img src="images/ss-housing.jpg" alt="Rendered housing shell showing internal cavity and speaker grille" loading="lazy"></div><figcaption style="padding: 8px 2px 0; font-size: 14.5px; color: #5B5F68">Housing interior and speaker grille.</figcaption></figure>
-</div>
-<dl class="stats" style="flex: 1 1 100%; margin: 4px 0 0; display: grid; gap: 1px; background: #E3E5E8; border: 1px solid #E3E5E8">
-<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Controller</dt><dd style="margin: 2px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 20px; font-weight: 600">ESP32</dd></div>
-<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Sensors</dt><dd style="margin: 2px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 20px; font-weight: 600">FSR + 2 capacitive</dd></div>
-<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Audio</dt><dd style="margin: 2px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 20px; font-weight: 600">3 W, 4 cues</dd></div>
-<div style="background: #FFFFFF; padding: 14px"><dt style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #5B5F68">Alerts</dt><dd style="margin: 2px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 20px; font-weight: 600">Push via NTFY</dd></div>
-</dl>
-<div style="flex: 1 1 100%; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px 48px">
-<div style="flex: 999 1 460px; min-width: 0">
-<h4 style="margin: 0 0 10px; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #5B5F68">How it works</h4>
-<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px">
-<li>Force-sensitive resistor detects the phone's weight; a capacitance plate confirms it's in the dock.</li>
-<li>Capacitive touch button toggles sessions; a 3 W amplified speaker plays four cues: on, off, ready and alarm.</li>
-<li>ESP32 sends low-latency push alerts through NTFY, an open-source HTTP notification service.</li>
-<li>Tuned firmware thresholds around noisy sensors and packaged all electronics into one printed housing.</li>
-</ul>
-</div>
-<div style="flex: 1 1 340px; min-width: 0">
-<div style="margin: 30px 0 0; padding: 16px 18px; background: #EEF2F7; border-radius: 4px">
-<h4 style="margin: 0 0 6px; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #142840">My role</h4>
-<ul style="margin: 0; padding-left: 18px; font-size: 16px; color: #3E424B; display: flex; flex-direction: column; gap: 6px"><li>Drew the system circuit diagram used for assembly.</li><li>Wired the full system: ESP32, FSR, both capacitive sensors, amplifier and speaker.</li><li>Modeled the SolidWorks enclosure with an iPhone-sized cradle that aligns the phone over the force sensor.</li><li>Helped write the firmware.</li></ul>
-</div>
-<p style="margin: 20px 0 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 14px; color: #5B5F68">ESP32 · FSR &amp; capacitive sensing · Audio amp · NTFY · 3D-printed housing</p>
-</div>
-</div>
-</div>
-</article>
-
-<section id="skills" aria-labelledby="skills-title" style="border-top: 1px solid #16181D; padding: 18px 0 72px">
+<section id="skills" aria-labelledby="skills-title" style="border-top: 1px solid #16181D; padding: 18px 0 72px; scroll-margin-top: 72px">
 <h2 id="skills-title" style="margin: 0 0 32px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 28px; letter-spacing: -0.01em">Skills</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
 <div><h3 style="margin: 0 0 12px; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #1F3A5F">Design &amp; CAD</h3><p style="margin: 0; color: #3E424B">SolidWorks (parts, surfaces, assemblies, drawings) · GD&amp;T (ASME Y14.5) · ASME B4.1 fits &amp; tolerancing · Design for 3D printing</p></div>
@@ -339,10 +112,11 @@ article{scroll-margin-top:72px}
 </div>
 </section>
 
-<section id="about" aria-labelledby="about-title" style="border-top: 1px solid #16181D; padding: 18px 0 72px; display: flex; flex-wrap: wrap; gap: 40px">
+<section id="about" aria-labelledby="about-title" style="border-top: 1px solid #16181D; padding: 18px 0 72px; scroll-margin-top: 72px; display: flex; flex-wrap: wrap; gap: 40px">
 <h2 id="about-title" style="flex: 1 1 260px; margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 28px; letter-spacing: -0.01em">About</h2>
 <div style="flex: 999 1 520px; min-width: 0">
-<p style="margin: 0; font-size: 19px; color: #3E424B">I am a mechanical engineering student at UC Berkeley, expecting my B.S. in December 2027. My interests are in structural design, composites and prototyping, particularly work that connects CAD and simulation to physical testing.</p>
+<p style="margin: 0; font-size: 19px; color: #3E424B">I'm a mechanical engineering student at UC Berkeley, expecting my B.S. in December 2027, focused on structural design, composites and experimental testing. I like taking a part all the way from a SolidWorks model and Ansys simulation to 3D-printed hardware, then proving it on the bench with load cells, sensors and my own data-acquisition code.</p>
+<p style="margin: 18px 0 0; font-size: 19px; color: #3E424B">On CalSol, Berkeley's solar vehicle team, I designed and simulated a carbon-fiber composite occupant cell for the chassis. In my coursework I've built test rigs for bioinspired drone rotors, a wind turbine and an IoT device, and I'm now iterating on my best-performing rotor design.</p>
 <p style="margin: 18px 0 0; font-size: 19px; color: #3E424B">Outside of engineering, I serve as a choreographer for The 510, a hip hop dance team at UC Berkeley, where I teach original routines to 25 dancers and lead twice-weekly rehearsals.</p>
 <dl style="margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 32px">
 <div><dt style="font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #5B5F68">Education</dt><dd style="margin: 6px 0 0">B.S. Mechanical Engineering, UC Berkeley · Dec 2027</dd></div>
@@ -373,14 +147,6 @@ article{scroll-margin-top:72px}
 
 </div>
 <div class="bottom-fade" id="bottom-fade" aria-hidden="true"></div>
-<script>
-(function(){var b=document.getElementById('bottom-fade'),f=document.getElementById('contact');function u(){b.classList.toggle('hide',f.getBoundingClientRect().top<window.innerHeight)}window.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);u();})();
-(function(){var t=document.getElementById('cs-track');if(!t)return;var s=t.querySelectorAll('.cs-slide'),p=document.getElementById('cs-prev'),n=document.getElementById('cs-next'),c=document.getElementById('cs-count');
-function idx(){var x=t.scrollLeft,b=0,d=1e9;s.forEach(function(e,i){var k=Math.abs(e.offsetLeft-t.offsetLeft-x);if(k<d){d=k;b=i}});return b}
-function go(i){i=Math.max(0,Math.min(s.length-1,i));t.scrollTo({left:s[i].offsetLeft-t.offsetLeft})}
-function up(){var i=idx();c.textContent=(i+1)+' / '+s.length;var w=document.getElementById('cs-wrap'),e=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;p.disabled=i===0;n.disabled=e;w.classList.toggle('at-start',t.scrollLeft<4);w.classList.toggle('at-end',e)}
-p.addEventListener('click',function(){go(idx()-1)});n.addEventListener('click',function(){go(idx()+1)});
-t.addEventListener('scroll',function(){window.requestAnimationFrame(up)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1)}});up();})();
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
